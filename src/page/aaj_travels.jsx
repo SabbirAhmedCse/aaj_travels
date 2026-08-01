@@ -16,6 +16,10 @@ import topIcon3 from '../assets/top section3.svg';
 import topIcon4 from '../assets/top section4.svg';
 import sslCommerz from '../assets/sslcommerze.svg';
 import companyName from '../assets/company name.svg';
+import airlineLogo from '../assets/air_line_logo.png';
+import partner1 from '../assets/partner1.png';
+import partner2 from '../assets/partner2.png';
+import partner3 from '../assets/partner3.png';
 
 export default function AAJTravels() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -73,14 +77,19 @@ export default function AAJTravels() {
       </header>
 
       {/* Hero */}
-      <section className="relative h-[420px] sm:h-[480px]">
+      <section className="relative h-[280px] sm:h-[360px] lg:h-[500px] overflow-hidden" style={{ width: '100vw', marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)' }}>
         {/* Slider Background Images */}
         {[slider1, slider2, slider3].map((src, i) => (
           <div
             key={i}
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out"
+            className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
             style={{
               backgroundImage: `url("${src}")`,
+              backgroundPosition: 'center',
+              backgroundSize: '100% 100%',
+              backgroundRepeat: 'no-repeat',
+              width: '100%',
+              height: '100%',
               opacity: slider === i ? 1 : 0,
             }}
           />
@@ -112,10 +121,10 @@ export default function AAJTravels() {
           ))}
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24">
-          <div className="bg-[#f5f5f0] rounded-xl p-4 sm:p-6">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 h-full flex flex-col justify-center">
+          <div className="bg-[#f5f5f0] rounded-xl p-3 sm:p-5 lg:p-6">
             {/* Tabs */}
-            <div className="flex justify-center gap-2 sm:gap-3 mb-4">
+            <div className="flex justify-center gap-1 sm:gap-2 mb-3">
               {[
                 {id:'flight',label:'Flight',icon:sliderIcon1},
                 {id:'visa',label:'Visa',icon:sliderIcon2},
@@ -132,7 +141,7 @@ export default function AAJTravels() {
               ))}
             </div>
             {/* Trip Type */}
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-4">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-3">
               {['one-way','round-trip','multi-city'].map((t) => (
                 <label key={t} className="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
                   <span className={`w-4 h-4 rounded-full border border-gray-400 flex items-center justify-center ${tripType===t?'border-amber-500':''}`}>
@@ -144,8 +153,8 @@ export default function AAJTravels() {
               ))}
             </div>
             {/* Search Form */}
-            <div className="bg-white rounded-lg p-3 sm:p-4 shadow-sm">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <div className="bg-white rounded-lg p-2 sm:p-3 shadow-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2.5 items-end">
                 <div className="lg:col-span-2">
                   <label className="block text-[10px] font-medium text-gray-400 mb-1">From</label>
                   <div className="text-sm font-medium text-gray-900">Dhaka</div>
@@ -231,15 +240,10 @@ export default function AAJTravels() {
             Fly with confidence and comfort, knowing that AAJ Travels Connects you with the best airlines in the skies
           </p>
           
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {airlines.map((a, i) => (
-              <div key={i} className="bg-white rounded-lg border border-gray-100 p-3 sm:p-4 flex items-center gap-3 hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white" style={{backgroundColor:a.color}}>
-                  <Plane size={18} />
-                </div>
-                <span className="text-xs sm:text-sm text-gray-700 font-medium leading-tight">{a.name}</span>
-              </div>
-            ))}
+          <div className="flex justify-center">
+            <div className="w-full max-w-5xl rounded-2xl border border-gray-100 bg-white p-3 sm:p-5 shadow-sm flex items-center justify-center min-h-[140px] sm:min-h-[180px]">
+              <img src={airlineLogo} alt="Airline partner logo" className="max-w-full max-h-full object-contain" />
+            </div>
           </div>
         </div>
       </section>
@@ -249,17 +253,14 @@ export default function AAJTravels() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-xl sm:text-2xl font-bold text-center text-gray-900 mb-8 sm:mb-10">Authorized by</h2>
           <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-50 border border-gray-200 flex flex-col items-center justify-center">
-              <Plane size={20} className="text-red-600 mb-1" />
-              <span className="text-[10px] sm:text-xs font-bold text-gray-700">CAAB</span>
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center p-3 overflow-hidden">
+              <img src={partner1} alt="CAAB" className="w-full h-full object-contain" />
             </div>
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-50 border border-gray-200 flex flex-col items-center justify-center">
-              <Plane size={20} className="text-red-600 mb-1" />
-              <span className="text-[10px] sm:text-xs font-bold text-gray-700">IATA</span>
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center p-3 overflow-hidden">
+              <img src={partner2} alt="IATA" className="w-full h-full object-contain" />
             </div>
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-50 border border-gray-200 flex flex-col items-center justify-center">
-              <Plane size={20} className="text-red-600 mb-1" />
-              <span className="text-[10px] sm:text-xs font-bold text-gray-700">ATAB</span>
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center p-3 overflow-hidden">
+              <img src={partner3} alt="ATAB" className="w-full h-full object-contain" />
             </div>
           </div>
         </div>
