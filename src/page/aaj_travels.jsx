@@ -4,13 +4,15 @@ import {
   Facebook, Linkedin, Youtube, Instagram, Search, ArrowRightLeft, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import logo from '../assets/AAJ Travels Logo.svg';
-import slider1 from '../assets/slider1.png';
-import slider2 from '../assets/slider2.png';
-import slider3 from '../assets/slider3.png';
 import sliderIcon1 from '../assets/slider icon1.svg';
 import sliderIcon2 from '../assets/slider icon2.svg';
 import sliderIcon3 from '../assets/slider icon3.svg';
+
+const slider1 = 'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=1600&q=80';
+const slider2 = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80';
+const slider3 = 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=1600&q=80';
 import topIcon1 from '../assets/top section1.svg';
+import VisaPage from './VisaPage';
 import topIcon2 from '../assets/top section2.svg';
 import topIcon3 from '../assets/top section3.svg';
 import topIcon4 from '../assets/top section4.svg';
@@ -26,6 +28,13 @@ export default function AAJTravels() {
   const [tripType, setTripType] = useState('one-way');
   const [slider, setSlider] = useState(0);
   const [activeTab, setActiveTab] = useState('flight');
+  const [page, setPage] = useState('home');
+
+  const handleOpenVisa = () => setPage('visa');
+  const handleBackHome = () => {
+    setPage('home');
+    setActiveTab('flight');
+  };
 
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -49,6 +58,10 @@ export default function AAJTravels() {
     { name: 'Indigo', color: '#0f3a99' }
   ];
 
+  if (page === 'visa') {
+    return <VisaPage onBack={handleBackHome} />;
+  }
+
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
@@ -56,7 +69,7 @@ export default function AAJTravels() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
             <div className="flex items-center gap-2">
-              <img src={logo} alt="AAJ Travels" className="w-10 h-10" />
+              <img src={logo} alt="AAJ Travels" className="w-16 h-16" />
               <img src={companyName} alt="AAJ Travels" className="h-6 sm:h-8" />
             </div>
             <div className="hidden md:flex items-center gap-3">
@@ -85,8 +98,8 @@ export default function AAJTravels() {
             className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
             style={{
               backgroundImage: `url("${src}")`,
-              backgroundPosition: 'center',
-              backgroundSize: '100% 100%',
+              backgroundPosition: 'center center',
+              backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',
               width: '100%',
               height: '100%',
@@ -132,7 +145,10 @@ export default function AAJTravels() {
               ].map(t => (
                 <button
                   key={t.id}
-                  onClick={() => setActiveTab(t.id)}
+                  onClick={() => {
+                    setActiveTab(t.id);
+                    if (t.id === 'visa') handleOpenVisa();
+                  }}
                   className={`flex flex-col items-center gap-1 px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${activeTab===t.id?'bg-white text-gray-900 shadow-sm':'text-gray-500 hover:bg-white/60'}`}
                 >
                   <img src={t.icon} alt={t.label} className="w-5 h-5" />
@@ -272,15 +288,15 @@ export default function AAJTravels() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <img src={logo} alt="AAJ Travels" className="w-10 h-10" />
+                <img src={logo} alt="AAJ Travels" className="w-12 h-12" />
                 <img src={companyName} alt="AAJ Travels" className="h-6 sm:h-8" />
               </div>
               <p className="text-xs text-gray-500 leading-relaxed mb-4">AAJ Travels is a privately owned start up Travel Agency in Dhaka, Bangladesh.We are doing Business in Travel & Tourism Sector. AAJ Travels is committed to provide the best possible assistance in realizing your dreams of traveling anywhere in the world.Govt. Approved Travel Agent License No: 12777</p>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs text-gray-500">Follow us:</span>
-                <div className="w-6 h-6 rounded-full bg-[#1877F2] flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity">
+                <a href="https://www.facebook.com/share/1HXcoRTNvu/" target="_blank" rel="noreferrer" className="w-6 h-6 rounded-full bg-[#1877F2] flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity">
                   <Facebook size={14} className="text-white" />
-                </div>
+                </a>
                 <div className="w-6 h-6 rounded-full bg-black flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity">
                   <span className="text-white text-xs font-bold">𝕏</span>
                 </div>
@@ -300,7 +316,14 @@ export default function AAJTravels() {
               <ul className="space-y-2 text-xs text-gray-500">
                 <li className="hover:text-gray-900 cursor-pointer">Flights</li>
                 <li className="hover:text-gray-900 cursor-pointer">Hotel</li>
-                <li className="hover:text-gray-900 cursor-pointer">Visa</li>
+                <li
+                  className="hover:text-gray-900 cursor-pointer"
+                  onClick={handleOpenVisa}
+                  role="button"
+                  tabIndex={0}
+                >
+                  Visa
+                </li>
               </ul>
             </div>
             <div>
@@ -318,7 +341,7 @@ export default function AAJTravels() {
               <h3 className="font-bold text-sm text-gray-900 mb-4">Contact Us</h3>
               <div className="space-y-2 text-xs text-gray-500 leading-relaxed">
                 <p>Ka-1/1 (2nd Floor), Jagannathpur<br/>Bashundhara Road, Vatara<br/>Dhaka-1229</p>
-                <p className="pt-2">+8802 6416262, +880171 1907262</p>
+                <p className="pt-2">+88028418262, +8801711907262</p>
                 <p>aajtravelsbd@gmail.com</p>
               </div>
             </div>
