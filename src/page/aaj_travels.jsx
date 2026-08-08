@@ -22,6 +22,7 @@ import airlineLogo from '../assets/air_line_logo.png';
 import partner1 from '../assets/partner1.png';
 import partner2 from '../assets/partner2.png';
 import partner3 from '../assets/partner3.png';
+import ChinaSection from './china_section';
 
 export default function AAJTravels() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -211,6 +212,8 @@ export default function AAJTravels() {
           </div>
         </div>
       </section>
+
+      <ChinaSection />
 
       {/* Features Section */}
       <section className="py-12 sm:py-16 bg-white">
