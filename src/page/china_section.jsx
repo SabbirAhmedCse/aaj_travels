@@ -82,14 +82,11 @@ const visaContent = {
       ],
     },
   ],
-  processingTime: 'Obokash.com file processing time: 10–13 working days.',
-  visaType: 'Sticker visa',
-  visaFees: [
-    'Single entry: 11,000 tk. (Visited last 5 years: China / Malaysia / Singapore / First World)',
-    'Single entry (interview need): 14,000 tk. (Visited any countries / Fresh passport)',
-    'Double entry 6 months: 12,500 tk. (2 times single visited in China)',
-    '1 Year multiple: 16,000 tk. (2 times Double entry visa in China also used)',
-    '2 Years multiple: 19,000 tk. (2 times 1-year multiple entry visa and visit)',
+  fees: [
+    { type: 'Single Entry', price: 'BDT 9,000', note: 'Without Interview' },
+    { type: 'Single Entry', price: 'BDT 10,000', note: 'With Interview' },
+    { type: 'Double Entry', price: 'BDT 12,000' },
+    { type: 'Multiple Entry', price: 'BDT 15,000' },
   ],
 };
 
@@ -184,7 +181,32 @@ export default function ChinaSection() {
                     </div>
                   ))}
                 </div>
-                
+
+                <div className="mt-8 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h4 className="text-lg font-semibold text-slate-950">Visa Processing Fees</h4>
+                    <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-red-600">
+                      Service Charge
+                    </span>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {visaContent.fees.map((fee, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                      >
+                        <div>
+                          <p className="text-sm font-semibold text-slate-900">{fee.type}</p>
+                          {fee.note && (
+                            <p className="mt-0.5 text-xs text-slate-500">{fee.note}</p>
+                          )}
+                        </div>
+                        <p className="whitespace-nowrap text-base font-bold text-red-600">{fee.price}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
